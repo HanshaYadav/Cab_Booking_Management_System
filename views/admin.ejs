@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCab - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background-color: #1e3a8a;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #2c4b9c;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+        
+        .menu-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-item:hover {
+            background-color: #2c4b9c;
+        }
+        
+        .menu-item.active {
+            background-color: #2c4b9c;
+            border-left: 4px solid white;
+        }
+        
+        .menu-item i {
+            margin-right: 0.75rem;
+        }
+        
+        .admin-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #2c4b9c;
+            display: flex;
+            align-items: center;
+        }
+        
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .admin-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .admin-name {
+            font-weight: bold;
+        }
+        
+        .admin-role {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-text h1 {
+            color: #1e3a8a;
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .welcome-text p {
+            color: #666;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: #1e40af;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: #1e3a8a;
+            border: 1px solid #1e3a8a;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f0f4ff;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .bg-blue {
+            background-color: #1e3a8a;
+        }
+        
+        .bg-green {
+            background-color: #10b981;
+        }
+        
+        .bg-yellow {
+            background-color: #f59e0b;
+        }
+        
+        .bg-red {
+            background-color: #ef4444;
+        }
+        
+        .card-value {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .card-change {
+            font-size: 0.85rem;
+            color: #10b981;
+        }
+        
+        /* Tables */
+        .dashboard-tables {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .table-title {
+            font-size: 1.25rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            color: #666;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .completed {
+            background-color: #d1fae5;
+            color: #10b981;
+        }
+        
+        .ongoing {
+            background-color: #fef3c7;
+            color: #f59e0b;
+        }
+        
+        .cancelled {
+            background-color: #fee2e2;
+            color: #ef4444;
+        }
+        
+        .pending {
+            background-color: #e0e7ff;
+            color: #6366f1;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .page-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 0 0.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .page-btn:hover {
+            background-color: #f0f4ff;
+            border-color: #1e3a8a;
+            color: #1e3a8a;
+        }
+        
+        .page-btn.active {
+            background-color: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+        
+        /* Dashboard tabs */
+        .dashboard-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .dashboard-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .dashboard-tab.active {
+            color: #1e3a8a;
+            border-bottom: 3px solid #1e3a8a;
+        }
+        
+        .dashboard-tab:hover:not(.active) {
+            background-color: #f9f9f9;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">QuickCab</div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-item active" onclick="showTab('overview')">
+                <i>📊</i> Dashboard Overview
+            </div>
+            <div class="menu-item" onclick="showTab('bookings')">
+                <i>🚕</i> Manage Bookings
+            </div>
+            <div class="menu-item" onclick="showTab('customers')">
+                <i>👥</i> Manage Customers
+            </div>
+            <div class="menu-item" onclick="showTab('vehicles')">
+                <i>🚗</i> Manage Vehicles
+            </div>
+            <div class="menu-item" onclick="logout()">
+                <i>🚪</i> Logout
+            </div>
+        </div>
+        
+        <div class="admin-info">
+            <div class="admin-avatar">A</div>
+            <div class="admin-details">
+                <div class="admin-name">Admin User</div>
+                <div class="admin-role">Super Admin</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="dashboard-header">
+            <div class="welcome-text">
+                <h1>Welcome back, Admin!</h1>
+                <p>Here's what's happening with your cab service today.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="refreshData()">Refresh Data</button>
+                <button class="btn" onclick="showAddBookingModal()">+ New Booking</button>
+            </div>
+        </div>
+        
+        <!-- Dashboard Tabs -->
+        <div class="tab-content active" id="overview">
+            <!-- Dashboard Cards -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">TOTAL BOOKINGS</span>
+                        <div class="card-icon bg-blue">🚕</div>
+                    </div>
+                    <div class="card-value">4,283</div>
+                    <div class="card-change">+12% from last month</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">REGISTERED VEHICLES</span>
+                        <div class="card-icon bg-green">🚗</div>
+                    </div>
+                    <div class="card-value">215</div>
+                    <div class="card-change">+7% from last month</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">TOTAL REVENUE</span>
+                        <div class="card-icon bg-yellow">💰</div>
+                    </div>
+                    <div class="card-value">$38,492</div>
+                    <div class="card-change">+8% from last month</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">CUSTOMER COMPLAINTS</span>
+                        <div class="card-icon bg-red">⚠️</div>
+                    </div>
+                    <div class="card-value">24</div>
+                    <div class="card-change" style="color: #ef4444;">+2% from last month</div>
+                </div>
+            </div>
+            
+            <!-- Recent Bookings Table -->
+            <div class="dashboard-tables">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 class="table-title">Recent Bookings</h2>
+                        <button class="btn btn-outline" onclick="showTab('bookings')">View All</button>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Driver</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#BK8721</td>
+                                <td>John Smith</td>
+                                <td>Mike Johnson</td>
+                                <td>Downtown Plaza</td>
+                                <td>Airport Terminal 1</td>
+                                <td>$42.50</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BK8722</td>
+                                <td>Emma Wilson</td>
+                                <td>Alex Thompson</td>
+                                <td>Central Park</td>
+                                <td>Grand Hotel</td>
+                                <td>$18.75</td>
+                                <td><span class="status ongoing">Ongoing</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BK8723</td>
+                                <td>Sarah Davis</td>
+                                <td>James Miller</td>
+                                <td>Business District</td>
+                                <td>Shopping Mall</td>
+                                <td>$25.00</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BK8724</td>
+                                <td>Robert Brown</td>
+                                <td>-</td>
+                                <td>Central Station</td>
+                                <td>Conference Center</td>
+                                <td>$32.25</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BK8725</td>
+                                <td>Jennifer Lee</td>
+                                <td>David Clark</td>
+                                <td>North Avenue</td>
+                                <td>City Hospital</td>
+                                <td>$21.75</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="pagination">
+                        <div class="page-btn">«</div>
+                        <div class="page-btn active">1</div>
+                        <div class="page-btn">2</div>
+                        <div class="page-btn">3</div>
+                        <div class="page-btn">»</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bookings Tab -->
+        <div class="tab-content" id="bookings">
+            <div class="dashboard-tabs">
+                <div class="dashboard-tab active" onclick="filterBookings('all')">All Bookings</div>
+                <div class="dashboard-tab" onclick="filterBookings('ongoing')">Ongoing</div>
+                <div class="dashboard-tab" onclick="filterBookings('completed')">Completed</div>
+                <div class="dashboard-tab" onclick="filterBookings('pending')">Pending</div>
+                <div class="dashboard-tab" onclick="filterBookings('cancelled')">Cancelled</div>
+            </div>
+            
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">All Bookings</h2>
+                    <div>
+                        <input type="text" placeholder="Search bookings..." style="padding: 0.5rem; margin-right: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        <button class="btn" onclick="showAddBookingModal()">+ New Booking</button>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Date & Time</th>
+                            <th>Customer</th>
+                            <th>Driver</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#BK8721</td>
+                            <td>15 May 2025, 09:30 AM</td>
+                            <td>John Smith</td>
+                            <td>Mike Johnson</td>
+                            <td>Downtown Plaza</td>
+                            <td>Airport Terminal 1</td>
+                            <td>$42.50</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8721')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8722</td>
+                            <td>15 May 2025, 10:15 AM</td>
+                            <td>Emma Wilson</td>
+                            <td>Alex Thompson</td>
+                            <td>Central Park</td>
+                            <td>Grand Hotel</td>
+                            <td>$18.75</td>
+                            <td><span class="status ongoing">Ongoing</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8722')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8723</td>
+                            <td>15 May 2025, 11:00 AM</td>
+                            <td>Sarah Davis</td>
+                            <td>James Miller</td>
+                            <td>Business District</td>
+                            <td>Shopping Mall</td>
+                            <td>$25.00</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8723')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8724</td>
+                            <td>15 May 2025, 11:45 AM</td>
+                            <td>Robert Brown</td>
+                            <td>-</td>
+                            <td>Central Station</td>
+                            <td>Conference Center</td>
+                            <td>$32.25</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8724')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8725</td>
+                            <td>15 May 2025, 12:30 PM</td>
+                            <td>Jennifer Lee</td>
+                            <td>David Clark</td>
+                            <td>North Avenue</td>
+                            <td>City Hospital</td>
+                            <td>$21.75</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8725')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8726</td>
+                            <td>15 May 2025, 01:15 PM</td>
+                            <td>Michael Johnson</td>
+                            <td>Sophie Williams</td>
+                            <td>West Hills</td>
+                            <td>University Campus</td>
+                            <td>$35.50</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8726')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8727</td>
+                            <td>15 May 2025, 02:00 PM</td>
+                            <td>David Taylor</td>
+                            <td>Ryan Roberts</td>
+                            <td>Riverside Gardens</td>
+                            <td>East Station</td>
+                            <td>$28.25</td>
+                            <td><span class="status ongoing">Ongoing</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8727')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BK8728</td>
+                            <td>15 May 2025, 02:45 PM</td>
+                            <td>Patricia Moore</td>
+                            <td>-</td>
+                            <td>Marina Bay</td>
+                            <td>Shopping District</td>
+                            <td>$19.75</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewBookingDetails('#BK8728')">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="pagination">
+                    <div class="page-btn">«</div>
+                    <div class="page-btn active">1</div>
+                    <div class="page-btn">2</div>
+                    <div class="page-btn">3</div>
+                    <div class="page-btn">4</div>
+                    <div class="page-btn">5</div>
+                    <div class="page-btn">»</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Customers Tab -->
+        <div class="tab-content" id="customers">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">All Customers</h2>
+                    <div>
+                        <input type="text" placeholder="Search customers..." style="padding: 0.5rem; margin-right: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        <button class="btn" onclick="showAddCustomerModal()">+ Add Customer</button>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Joined Date</th>
+                            <th>Total Bookings</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CUS501</td>
+                            <td>John Smith</td>
+                            <td>john.smith@example.com</td>
+                            <td>+1 (555) 111-2233</td>
+                            <td>10 Jan 2025</td>
+                            <td>12</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS501')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS502</td>
+                            <td>Emma Wilson</td>
+                            <td>emma.w@example.com</td>
+                            <td>+1 (555) 222-3344</td>
+                            <td>15 Jan 2025</td>
+                            <td>8</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS502')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS503</td>
+                            <td>Sarah Davis</td>
+                            <td>sarah.d@example.com</td>
+                            <td>+1 (555) 333-4455</td>
+                            <td>22 Jan 2025</td>
+                            <td>5</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS503')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS504</td>
+                            <td>Robert Brown</td>
+                            <td>r.brown@example.com</td>
+                            <td>+1 (555) 444-5566</td>
+                            <td>05 Feb 2025</td>
+                            <td>3</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS504')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS505</td>
+                            <td>Jennifer Lee</td>
+                            <td>jennifer.l@example.com</td>
+                            <td>+1 (555) 555-6677</td>
+                            <td>12 Feb 2025</td>
+                            <td>7</td>
+                            <td><span class="status cancelled">Blocked</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS505')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS506</td>
+                            <td>Michael Johnson</td>
+                            <td>m.johnson@example.com</td>
+                            <td>+1 (555) 666-7788</td>
+                            <td>25 Feb 2025</td>
+                            <td>10</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS506')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS507</td>
+                            <td>David Taylor</td>
+                            <td>david.t@example.com</td>
+                            <td>+1 (555) 777-8899</td>
+                            <td>03 Mar 2025</td>
+                            <td>4</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS507')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CUS508</td>
+                            <td>Patricia Moore</td>
+                            <td>p.moore@example.com</td>
+                            <td>+1 (555) 888-9900</td>
+                            <td>10 Mar 2025</td>
+                            <td>2</td>
+                            <td><span class="status completed">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewCustomerDetails('#CUS508')">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="pagination">
+                    <div class="page-btn">«</div>
+                    <div class="page-btn active">1</div>
+                    <div class="page-btn">2</div>
+                    <div class="page-btn">3</div>
+                    <div class="page-btn">»</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Vehicles Tab -->
+        <div class="tab-content" id="vehicles">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">All Vehicles</h2>
+                    <div>
+                        <input type="text" placeholder="Search vehicles..." style="padding: 0.5rem; margin-right: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        <button class="btn" onclick="showAddVehicleModal()">+ Add Vehicle</button>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vehicle ID</th>
+                            <th>Vehicle Details</th>
+                            <th>Registration No.</th>
+                            <th>Vehicle Type</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#VEH201</td>
+                            <td>Toyota Camry (2023) - White</td>
+                            <td>ABC123</td>
+                            <td>Sedan</td>
+                            <td>4 passengers</td>
+                            <td><span class="status ongoing">In Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH201')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH202</td>
+                            <td>Honda Accord (2022) - Black</td>
+                            <td>DEF456</td>
+                            <td>Sedan</td>
+                            <td>4 passengers</td>
+                            <td><span class="status ongoing">In Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH202')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH203</td>
+                            <td>Chevrolet Malibu (2023) - Blue</td>
+                            <td>GHI789</td>
+                            <td>Sedan</td>
+                            <td>4 passengers</td>
+                            <td><span class="status pending">Under Maintenance</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH203')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH204</td>
+                            <td>Ford Expedition (2022) - Silver</td>
+                            <td>JKL012</td>
+                            <td>SUV</td>
+                            <td>7 passengers</td>
+                            <td><span class="status ongoing">In Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH204')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH205</td>
+                            <td>Chrysler Pacifica (2023) - Gray</td>
+                            <td>MNO345</td>
+                            <td>Minivan</td>
+                            <td>6 passengers</td>
+                            <td><span class="status ongoing">In Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH205')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH206</td>
+                            <td>Tesla Model 3 (2024) - Red</td>
+                            <td>PQR678</td>
+                            <td>Electric Sedan</td>
+                            <td>4 passengers</td>
+                            <td><span class="status ongoing">In Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH206')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH207</td>
+                            <td>BMW 5 Series (2022) - Black</td>
+                            <td>STU901</td>
+                            <td>Premium Sedan</td>
+                            <td>4 passengers</td>
+                            <td><span class="status cancelled">Out of Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH207')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#VEH208</td>
+                            <td>Mercedes-Benz E-Class (2023) - White</td>
+                            <td>VWX234</td>
+                            <td>Premium Sedan</td>
+                            <td>4 passengers</td>
+                            <td><span class="status ongoing">In Service</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewVehicleDetails('#VEH208')">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="pagination">
+                    <div class="page-btn">«</div>
+                    <div class="page-btn active">1</div>
+                    <div class="page-btn">2</div>
+                    <div class="page-btn">3</div>
+                    <div class="page-btn">»</div>
+                </div>
+            </div>
+        </div>

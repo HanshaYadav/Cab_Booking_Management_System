@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Luxury Cab Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #FFD700, #FF8C00, #FF4500);
+        }
+        
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, #FF8C00);
+        }
+        
+        .action-btn {
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            padding: 14px 30px;
+            margin: 15px 5px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #2980b9, #1a5276);
+        }
+        
+        h3 {
+            margin: 25px 0 15px 0;
+            color: #1e3a8a;
+            font-size: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h3::before, h3::after {
+            content: "•";
+            color: #FFD700;
+            padding: 0 10px;
+        }
+        
+        /* Booking List Container with Scrolling */
+        .bookings-container {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding: 5px;
+            border-radius: 10px;
+            background: rgba(240, 248, 255, 0.3);
+            scrollbar-width: thin;
+            scrollbar-color: #3498db #f0f8ff;
+        }
+        
+        /* Styling for scrollbar */
+        .bookings-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .bookings-container::-webkit-scrollbar-track {
+            background: #f0f8ff;
+            border-radius: 10px;
+        }
+        
+        .bookings-container::-webkit-scrollbar-thumb {
+            background-color: #3498db;
+            border-radius: 10px;
+            border: 2px solid #f0f8ff;
+        }
+        
+        .booking-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .booking-card {
+            background: #ffffff;
+            padding: 18px;
+            margin: 15px auto;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s;
+            border-left: 4px solid #3498db;
+        }
+        
+        .booking-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .cab-icon-container {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f8ff;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cab-icon {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+        
+        .booking-details {
+            text-align: left;
+            flex-grow: 1;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+        
+        .booking-route {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .booking-route strong {
+            color: #1e3a8a;
+        }
+        
+        .route-arrow {
+            color: #FF8C00;
+            margin: 0 10px;
+            font-size: 18px;
+        }
+        
+        .cab-type {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #1e3a8a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 14px 30px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            margin-top: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+        }
+        
+        .cab-images {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px 0;
+            background-color: rgba(240, 248, 255, 0.7);
+            border-radius: 10px;
+        }
+        
+        .cab-image-container {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .cab-image-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .cab-image {
+            width: 80px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+        
+        .cab-name {
+            font-size: 12px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 5px;
+            color: #3498db;
+            font-size: 14px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .booking-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .booking-details {
+                padding: 15px 0;
+                text-align: center;
+            }
+            
+            .cab-images {
+                flex-wrap: wrap;
+            }
+            
+            .cab-image-container {
+                width: 40%;
+                margin-bottom: 15px;
+            }
+            
+            .bookings-container {
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-taxi"></i> Welcome, <%= username %>!</h2>
+        
+        <a href="/book" class="action-btn"><i class="fas fa-plus-circle"></i> Book a Cab</a>
+        
+        <div class="cab-images">
+            <div class="cab-image-container">
+                <img src="https://i2-prod.getsurrey.co.uk/incoming/article8873757.ece/ALTERNATES/s1227b/CS35679020.jpg" alt="SUV" class="cab-image">
+                <div class="cab-name">SUV</div>
+            </div>
+            <div class="cab-image-container">
+                <img src="https://api.time.com/wp-content/uploads/2015/09/yellow-cabs-07.jpg" alt="Sedan" class="cab-image">
+                <div class="cab-name">Sedan</div>
+            </div>
+            <div class="cab-image-container">
+                <img src="https://3.bp.blogspot.com/-zdfjAa-9ioQ/V1hz4aAHluI/AAAAAAAAD5o/3JHtVrAdi1QKsFOIJ0CEdS5M51R95ym0gCLcB/s1600/timandrew_MBC-0509.jpg" alt="City Glide" class="cab-image">
+                <div class="cab-name">City Glide</div>
+            </div>
+        </div>
+        
+        <h3>Your Bookings</h3>
+        
+        <!-- Added scrollable container for bookings -->
+        <div class="bookings-container">
+            <ul class="booking-list">
+              <% bookings.forEach(b => { %>
+                <li class="booking-card">
+                    <div class="cab-icon-container">
+                        <img src="https://cabserviceshouston.com/wp-content/uploads/2024/03/Quick-Cab-Service-Houston-Favicon.png" class="cab-icon" alt="<%= b.cabType %>">
+                    </div>
+                    <div class="booking-details">
+                        <div class="booking-route">
+                            <strong>From:</strong> <%= b.from %> 
+                            <span class="route-arrow"><i class="fas fa-arrow-right"></i></span> 
+                            <strong>To:</strong> <%= b.to %>
+                        </div>
+                        <span class="cab-type"><i class="fas fa-car"></i> <%= b.cabType %></span>
+                    </div>
+                </li>
+              <% }) %>
+            </ul>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <i class="fas fa-angle-double-down"></i> Scroll for more bookings
+        </div>
+        
+        <!-- Logout Button at Bottom -->
+        
+        
+    </div>
+    
+    <script>
+        // Add some simple animations for a more dynamic feel
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingCards = document.querySelectorAll('.booking-card');
+            const bookingsContainer = document.querySelector('.bookings-container');
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            
+            // Animation for booking cards
+            bookingCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+            
+            // Hide scroll indicator if no overflow
+            if (bookingsContainer.scrollHeight <= bookingsContainer.clientHeight) {
+                scrollIndicator.style.display = 'none';
+            }
+            
+            // Hide scroll indicator when scrolled to bottom
+            bookingsContainer.addEventListener('scroll', function() {
+                if (this.scrollHeight - this.scrollTop <= this.clientHeight + 20) {
+                    scrollIndicator.style.opacity = '0';
+                } else {
+                    scrollIndicator.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
